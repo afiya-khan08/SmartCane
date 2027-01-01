@@ -7,9 +7,11 @@ An AI-powered IoT precision agriculture and smart irrigation platform for sugarc
 
 ---
 
+
 ## How It Works
 ![SmartCane Architecture](architecture.svg)
 
+---
 
 ## Features
 * **Automated Irrigation Cycle:** Reads soil moisture, temperature, and humidity, and switches the 5V water pump automatically when soil drops below threshold[cite: 2].
