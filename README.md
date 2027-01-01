@@ -8,34 +8,66 @@ An AI-powered IoT precision agriculture and smart irrigation platform for sugarc
 ---
 
 ## How It Works
-```mermaid
-graph LR
-    subgraph Field_Loop [Automated Irrigation Loop]
-        S1["Soil Moisture &<br/>DHT11 Sensors"] --> S2["Arduino Uno<br/>Controller"]
-        S2 --> S3{"Dry Soil &<br/>Below Threshold?"}
-        S3 -->|Yes| S4["S8050 Transistor +<br/>5V Pump & LED ON"]
-        S4 --> S5["Soil Moisture<br/>Restored"]
-        S5 -.->|Cycle Repeats| S1
-        S3 -->|No| S6["Keep Pump OFF"]
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'Inter, system-ui, sans-serif',
+    'fontSize': '13px',
+    'lineColor': '#475569'
+  }
+}}%%
+
+flowchart LR
+    subgraph Field_Loop ["  1 · AUTOMATED IRRIGATION LOOP  "]
+        direction TB
+        subgraph Sensors ["Sensors"]
+            S1(["💧 Soil Moisture<br/>🌡️ DHT11 Sensor"])
+        end
+        S2[["<img src='https://cdn.simpleicons.org/arduino/00979D' width='22' height='22'/><br/><b>ARDUINO UNO</b><br/>Controller"]]
+        S3{"Dry Soil &<br/>Below Threshold?"}
+        S4(["🔌 S8050 Transistor<br/>💦 5V Pump · 💡 LED ON"])
+        S5(["🌱 Moisture Restored"])
+        S6(["⏸️ Pump OFF"])
+
+        S1 ==> S2
+        S2 ==> S3
+        S3 -- "YES" --> S4
+        S4 ==> S5
+        S5 -. "Repeat Cycle" .-> S1
+        S3 -- "NO" --> S6
     end
 
-    subgraph App_AI [App & AI Guidance]
-        S2 --> A1["SmartCane App<br/>Zones, Weather & Analytics"]
-        A2["Camera Photo<br/>Crop Scan"] --> A3["AI Analysis &<br/>Treatment Advice"]
+    subgraph App_AI ["  2 · APP & AI GUIDANCE  "]
+        direction TB
+        A1(["📱 SmartCane App<br/>Zones · Weather · Analytics"])
+        A2(["📷 Crop Photo Scan"])
+        A3(["🤖 AI Analysis &<br/>Treatment Advice"])
+
+        A2 ==> A3
     end
+
+    S2 -. "Live Sync" .-> A1
+
+    style Field_Loop fill:#f8fafc,stroke:#0f172a,stroke-width:2.5px,rx:16,ry:16,color:#0f172a
+    style App_AI fill:#f8fafc,stroke:#0f172a,stroke-width:2.5px,rx:16,ry:16,color:#0f172a
+    style Sensors fill:transparent,stroke:none
 
     style S1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
-    style S2 fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a
+    style S2 fill:#0f172a,stroke:#00979D,stroke-width:2.5px,color:#ffffff
     style S3 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
     style S4 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-    style S5 fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b
-    style S6 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1.5px,color:#334155
-    style A1 fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95
-    style A2 fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e
+    style S5 fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b
+    style S6 fill:#e2e8f0,stroke:#64748b,stroke-width:1.5px,color:#334155
+    style A1 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+    style A2 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
     style A3 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-```
 
----
+    linkStyle 0,1,2,3 stroke:#0f172a,stroke-width:2px
+    linkStyle 4 stroke:#059669,stroke-width:2px
+    linkStyle 5 stroke:#94a3b8,stroke-width:1.5px
+    linkStyle 6 stroke:#7c3aed,stroke-width:2px
+    linkStyle 7 stroke:#7c3aed,stroke-width:2px
+
 
 ## Features
 * **Automated Irrigation Cycle:** Reads soil moisture, temperature, and humidity, and switches the 5V water pump automatically when soil drops below threshold[cite: 2].
