@@ -18,12 +18,10 @@ An AI-powered IoT precision agriculture and smart irrigation platform for sugarc
 }}%%
 
 flowchart LR
-    subgraph Field_Loop ["  1 · AUTOMATED IRRIGATION LOOP  "]
+    subgraph Field_Loop [" 1 · AUTOMATED IRRIGATION LOOP "]
         direction TB
-        subgraph Sensors ["Sensors"]
-            S1(["💧 Soil Moisture<br/>🌡️ DHT11 Sensor"])
-        end
-        S2[["<img src='https://cdn.simpleicons.org/arduino/00979D' width='22' height='22'/><br/><b>ARDUINO UNO</b><br/>Controller"]]
+        S1(["💧 Soil Moisture<br/>🌡️ DHT11 Sensor"])
+        S2[["∞ ARDUINO UNO<br/>Controller"]]
         S3{"Dry Soil &<br/>Below Threshold?"}
         S4(["🔌 S8050 Transistor<br/>💦 5V Pump · 💡 LED ON"])
         S5(["🌱 Moisture Restored"])
@@ -37,7 +35,7 @@ flowchart LR
         S3 -- "NO" --> S6
     end
 
-    subgraph App_AI ["  2 · APP & AI GUIDANCE  "]
+    subgraph App_AI [" 2 · APP & AI GUIDANCE "]
         direction TB
         A1(["📱 SmartCane App<br/>Zones · Weather · Analytics"])
         A2(["📷 Crop Photo Scan"])
@@ -50,10 +48,9 @@ flowchart LR
 
     style Field_Loop fill:#f8fafc,stroke:#0f172a,stroke-width:2.5px,rx:16,ry:16,color:#0f172a
     style App_AI fill:#f8fafc,stroke:#0f172a,stroke-width:2.5px,rx:16,ry:16,color:#0f172a
-    style Sensors fill:transparent,stroke:none
 
     style S1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
-    style S2 fill:#0f172a,stroke:#00979D,stroke-width:2.5px,color:#ffffff
+    style S2 fill:#00979D,stroke:#0f172a,stroke-width:2.5px,color:#ffffff
     style S3 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
     style S4 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
     style S5 fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b
@@ -67,6 +64,7 @@ flowchart LR
     linkStyle 5 stroke:#94a3b8,stroke-width:1.5px
     linkStyle 6 stroke:#7c3aed,stroke-width:2px
     linkStyle 7 stroke:#7c3aed,stroke-width:2px
+
 
 
 ## Features
