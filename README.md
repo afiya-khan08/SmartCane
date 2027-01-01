@@ -8,49 +8,7 @@ An AI-powered IoT precision agriculture and smart irrigation platform for sugarc
 ---
 
 ## How It Works
-```mermaid
-flowchart LR
-    subgraph Field_Loop["1 · Automated Irrigation Loop"]
-        direction TB
-        S1(["Soil Moisture & DHT11 Sensor"])
-        S2[["∞ ARDUINO UNO Controller"]]
-        S3{"Dry Soil & Below Threshold?"}
-        S4(["S8050 Transistor · 5V Pump & LED ON"])
-        S5(["Moisture Restored"])
-        S6(["Pump OFF"])
-
-        S1 ==> S2
-        S2 ==> S3
-        S3 -- YES --> S4
-        S4 ==> S5
-        S5 -. Repeat Cycle .-> S1
-        S3 -- NO --> S6
-    end
-
-    subgraph App_AI["2 · App & AI Guidance"]
-        direction TB
-        A1(["SmartCane App · Zones, Weather & Analytics"])
-        A2(["Crop Photo Scan"])
-        A3(["AI Analysis & Treatment Advice"])
-
-        A2 ==> A3
-    end
-
-    S2 -. Live Sync .-> A1
-
-    style Field_Loop fill:#f8fafc,stroke:#0f172a,stroke-width:2px,color:#0f172a
-    style App_AI fill:#f8fafc,stroke:#0f172a,stroke-width:2px,color:#0f172a
-
-    style S1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
-    style S2 fill:#00979D,stroke:#0f172a,stroke-width:2px,color:#ffffff
-    style S3 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
-    style S4 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-    style S5 fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b
-    style S6 fill:#e2e8f0,stroke:#64748b,stroke-width:1.5px,color:#334155
-    style A1 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
-    style A2 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
-    style A3 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-```
+![SmartCane Architecture](architecture.svg)
 
 
 ## Features
